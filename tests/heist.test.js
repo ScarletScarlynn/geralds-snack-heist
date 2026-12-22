@@ -87,6 +87,26 @@ test('completeGrab logs snack and fills crumb jar to dawn', () => {
   assert.equal(hasWon(state), true);
 });
 
+test('choosing same target during wobble does not increment rePicks', () => {
+  let state = createState(snacks, { greedLimit: 3 });
+  state = chooseSnack(state, 0).state;
+  const result = chooseSnack(state, 0);
+  assert.equal(result.ok, true);
+  assert.equal(result.reason, 'same-target');
+  assert.equal(result.state.rePicks, 0);
+  assert.equal(result.state.targetSnackIndex, 0);
+});
+
+test('re-picking after reached respects greed limit', () => {
+  let state = createState(snacks, { greedLimit: 0 });
+  state = chooseSnack(state, 0).state;
+  state = advanceWobble(state, 999).state;
+  const result = chooseSnack(state, 1);
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'greed-limit');
+  assert.equal(result.state.phase, 'reached');
+});
+
 test('chooseSnack rejects messy index input', () => {
   const state = createState(snacks);
   assert.equal(chooseSnack(state, '0').ok, false);

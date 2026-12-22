@@ -33,7 +33,7 @@ export function createState(snacks, options = {}) {
   const state = {
     snacks: safeSnacks.map((snack, index) => ({
       id: snack && (snack.id !== undefined && snack.id !== null) ? snack.id : `snack-${index}`,
-      position: isFiniteNumber(snack?.position) ? snack.position : shelfBounds.min,
+      position: isFiniteNumber(snack?.position) ? clamp(snack.position, shelfBounds.min, shelfBounds.max) : shelfBounds.min,
     })),
     geraldPosition: shelfBounds.min,
     targetSnackIndex: null,
@@ -76,7 +76,7 @@ export function chooseSnack(state, index) {
     if (state.targetSnackIndex === index) {
       return { state, ok: true, reason: 'same-target' };
     }
-    if (state.phase === 'wobbling') {
+    if (state.phase === 'wobbling' || state.phase === 'reached') {
       if (state.rePicks >= state.greedLimit) {
         return { state, ok: false, reason: 'greed-limit' };
       }
@@ -87,6 +87,7 @@ export function chooseSnack(state, index) {
           wobbleFrom: state.geraldPosition,
           wobbleTo: snack.position,
           wobbleProgress: 0,
+          phase: 'wobbling',
           rePicks: state.rePicks + 1,
           lastReason: 're-pick',
         },
