@@ -7,6 +7,7 @@ import {
   DEFAULT_GREED_LIMIT,
   DEFAULT_CRUMB_TARGET,
 } from './heist.js';
+import { initAudio, playReach, playGrab, playDawn } from './audio.js';
 
 const SNACKS = [
   { id: 'chips', position: 20, label: 'Chips', emoji: '🍟' },
@@ -19,7 +20,7 @@ const SNACKS = [
 const app = document.getElementById('app');
 let state = createState(SNACKS, { greedLimit: DEFAULT_GREED_LIMIT, crumbTarget: DEFAULT_CRUMB_TARGET });
 let snackButtons = [];
-let shelfEl, geraldStatusEl, jarFillEl, jarLabelEl, caseListEl, dawnCalloutEl, resetBtn;
+let shelfEl, geraldStatusEl, geraldFigureEl, jarFillEl, jarLabelEl, caseListEl, dawnCalloutEl, resetBtn;
 let lastTimestamp = 0;
 let rafId = null;
 
@@ -32,6 +33,8 @@ function render() {
   snackButtons.forEach((btn, index) => {
     btn.classList.toggle('target', index === state.targetSnackIndex && state.phase !== 'idle' && state.phase !== 'dawn');
   });
+
+  geraldFigureEl.classList.toggle('sleepy', state.phase === 'dawn');
 
   let status = 'Gerald is pacing, eyeing the snacks.';
   if (state.phase === 'wobbling' && state.targetSnackIndex !== null) {
@@ -88,9 +91,23 @@ function buildApp() {
   });
   app.appendChild(shelfEl);
 
-  geraldStatusEl = document.createElement('div');
-  geraldStatusEl.className = 'gerald';
-  app.appendChild(geraldStatusEl);
+  const geraldContainer = document.createElement('div');
+  geraldContainer.className = 'gerald';
+  geraldFigureEl = document.createElement('div');
+  geraldFigureEl.className = 'gerald-figure';
+  geraldFigureEl.innerHTML = `
+    <div class="gerald-head">
+      <div class="gerald-ears"></div>
+      <div class="gerald-eye left"></div>
+      <div class="gerald-eye right"></div>
+      <div class="gerald-nose"></div>
+    </div>
+  `;
+  geraldStatusEl = document.createElement('span');
+  geraldStatusEl.className = 'gerald-status';
+  geraldContainer.appendChild(geraldFigureEl);
+  geraldContainer.appendChild(geraldStatusEl);
+  app.appendChild(geraldContainer);
 
   const jarArea = document.createElement('div');
   jarArea.className = 'jar-area';
@@ -128,6 +145,7 @@ function buildApp() {
 }
 
 function onSnackClick(index) {
+  initAudio();
   if (hasWon(state)) return;
   const result = chooseSnack(state, index);
   if (result.ok) {
@@ -147,8 +165,13 @@ function gameLoop(timestamp) {
     const adv = advanceWobble(state, dt);
     state = adv.state;
     if (state.phase === 'reached') {
+      playReach();
       const grab = completeGrab(state);
       state = grab.state;
+      playGrab();
+      if (hasWon(state)) {
+        playDawn();
+      }
     }
     render();
   }

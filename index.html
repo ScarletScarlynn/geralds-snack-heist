@@ -1,37 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerald's Snack Heist</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #2b2622; }
-  #app { max-width: 720px; margin: 0 auto; padding: 1rem; }
-  h1 { font-size: 1.8rem; margin: 0 0 1rem; }
-  .shelf { display: flex; gap: 0.75rem; align-items: flex-end; padding: 1rem; background: #d8c9b0; border-radius: 12px; margin-bottom: 1rem; }
-  .snack-btn { flex: 1; min-width: 0; padding: 0.75rem 0.25rem; border: 1px solid #8b7355; border-radius: 8px; background: #fcf8f2; cursor: pointer; font-weight: 600; }
-  .snack-btn:active { background: #e8dcc8; }
-  .snack-btn.target { background: #f3d9a4; border-color: #b98a3e; }
-  .gerald { margin-bottom: 1rem; padding: 0.75rem; background: #ece5d8; border-radius: 8px; font-style: italic; }
-  .jar-area { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-  .jar { width: 120px; height: 160px; border: 3px solid #6b5a43; border-radius: 12px 12px 24px 24px; background: #fcf8f2; position: relative; overflow: hidden; }
-  .jar-fill { position: absolute; bottom: 0; left: 0; right: 0; background: #a9804b; transition: height 0.2s ease; }
-  .jar-label { position: absolute; top: 0.5rem; left: 0.5rem; right: 0.5rem; text-align: center; font-size: 0.75rem; font-weight: 700; color: #3a322a; }
-  .case-list { margin-top: 1rem; }
-  .case-card { background: #fffaf2; border: 1px solid #c9b99f; border-radius: 10px; padding: 0.75rem; margin-bottom: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-  .empty-state { color: #6e6253; font-style: italic; }
-  .dawn-callout { background: #ffe9b0; border: 2px solid #d9a441; border-radius: 12px; padding: 1rem; margin-top: 1rem; font-size: 1.25rem; font-weight: 700; text-align: center; }
-  .reset-btn { margin-top: 1rem; padding: 0.6rem 1.2rem; background: #5b4a34; color: #fcf8f2; border: none; border-radius: 8px; cursor: pointer; }
-  .reset-btn:hover { background: #463a2a; }
-  @media (max-width: 520px) {
-    .shelf { flex-wrap: wrap; }
-    .snack-btn { flex: 1 1 28%; }
-  }
-</style>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Gerald's Snack Heist</title>
+  <style>
+    body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:#1a1a2e; overflow:hidden; }
+    canvas { max-width:100vw; max-height:100vh; }
+  </style>
 </head>
 <body>
-<main id="app"></main>
-<script type="module" src="src/main.js"></script>
+  <canvas id='game' width='800' height='600'></canvas>
+  <script type='module' src='src/main.js'></script>
 </body>
 </html>
